@@ -1,0 +1,136 @@
+<UserControl x:Class="DdoLauncher.Views.PreferencesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="32,24" MaxWidth="600">
+
+      <TextBlock Text="Preferences" Style="{StaticResource PageHeader}" />
+      <TextBlock Text="Configure game paths, monitor assignment, and launch behavior"
+                 Style="{StaticResource MutedText}" Margin="0,0,0,24" />
+
+      <!-- Game Directory -->
+      <Border Background="{StaticResource BgCardBrush}" CornerRadius="8" Padding="16" Margin="0,0,0,12">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <StackPanel>
+            <TextBlock Text="DDO Game Directory" Style="{StaticResource BodyText}" FontWeight="SemiBold" />
+            <TextBlock Text="Full path to DDO installation" Style="{StaticResource MutedText}" />
+            <TextBlock Text="{Binding GameDirectory}" Style="{StaticResource MutedText}"
+                       Foreground="{StaticResource NeonCyanBrush}" Margin="0,4,0,0" />
+          </StackPanel>
+          <Button Grid.Column="1" Content="Browse..." Style="{StaticResource BaseButton}"
+                  Command="{Binding BrowseGameDirCommand}" VerticalAlignment="Center" />
+        </Grid>
+      </Border>
+
+      <!-- Client Override -->
+      <Border Background="{StaticResource BgCardBrush}" CornerRadius="8" Padding="16" Margin="0,0,0,12">
+        <StackPanel>
+          <TextBlock Text="Client Executable Override" Style="{StaticResource BodyText}" FontWeight="SemiBold" />
+          <TextBlock Text="Leave blank for auto-detect (x64\dndclient64.exe)"
+                     Style="{StaticResource MutedText}" Margin="0,2,0,8" />
+          <TextBox Text="{Binding ClientExe, UpdateSourceTrigger=PropertyChanged}"
+                   Style="{StaticResource DarkTextBox}" />
+        </StackPanel>
+      </Border>
+
+      <!-- Master Prefs -->
+      <Border Background="{StaticResource BgCardBrush}" CornerRadius="8" Padding="16" Margin="0,0,0,12">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <StackPanel>
+            <TextBlock Text="Master preferences.ini" Style="{StaticResource BodyText}" FontWeight="SemiBold" />
+            <TextBlock Text="Usually in My Documents\Dungeons and Dragons Online\userPreferences.ini"
+                       Style="{StaticResource MutedText}" />
+            <TextBlock Text="{Binding MasterPrefsPath}" Style="{StaticResource MutedText}"
+                       Foreground="{StaticResource NeonCyanBrush}" Margin="0,4,0,0" />
+          </StackPanel>
+          <Button Grid.Column="1" Content="Browse..." Style="{StaticResource BaseButton}"
+                  Command="{Binding BrowseMasterPrefsCommand}" VerticalAlignment="Center" />
+        </Grid>
+      </Border>
+
+      <!-- Slave Prefs -->
+      <Border Background="{StaticResource BgCardBrush}" CornerRadius="8" Padding="16" Margin="0,0,0,12">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <StackPanel>
+            <TextBlock Text="Slave preferences.ini" Style="{StaticResource BodyText}" FontWeight="SemiBold" />
+            <TextBlock Text="Optional — per-account override available in Account Matrix"
+                       Style="{StaticResource MutedText}" />
+            <TextBlock Text="{Binding SlavePrefsPath}" Style="{StaticResource MutedText}"
+                       Foreground="{StaticResource NeonCyanBrush}" Margin="0,4,0,0" />
+          </StackPanel>
+          <Button Grid.Column="1" Content="Browse..." Style="{StaticResource BaseButton}"
+                  Command="{Binding BrowseSlavePrefsCommand}" VerticalAlignment="Center" />
+        </Grid>
+      </Border>
+
+      <!-- Monitor Assignment -->
+      <Border Background="{StaticResource BgCardBrush}" CornerRadius="8" Padding="16" Margin="0,0,0,12">
+        <StackPanel>
+          <TextBlock Text="Monitor Assignment" Style="{StaticResource BodyText}" FontWeight="SemiBold" />
+          <TextBlock Text="Which monitor gets master vs slave windows"
+                     Style="{StaticResource MutedText}" Margin="0,2,0,12" />
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Margin="0,0,8,0">
+              <TextBlock Text="Master Monitor" Style="{StaticResource MutedText}" />
+              <TextBox Text="{Binding MasterMonitor, UpdateSourceTrigger=PropertyChanged}"
+                       Style="{StaticResource DarkTextBox}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Margin="8,0,0,0">
+              <TextBlock Text="Slave Monitor" Style="{StaticResource MutedText}" />
+              <TextBox Text="{Binding SlaveMonitor, UpdateSourceTrigger=PropertyChanged}"
+                       Style="{StaticResource DarkTextBox}" />
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- Layout -->
+      <Border Background="{StaticResource BgCardBrush}" CornerRadius="8" Padding="16" Margin="0,0,0,12">
+        <StackPanel>
+          <TextBlock Text="Window Layout" Style="{StaticResource BodyText}" FontWeight="SemiBold" />
+          <TextBlock Text="Auto-tile spacing and launch timing"
+                     Style="{StaticResource MutedText}" Margin="0,2,0,12" />
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Margin="0,0,8,0">
+              <TextBlock Text="Margin (px)" Style="{StaticResource MutedText}" />
+              <TextBox Text="{Binding MarginPixels, UpdateSourceTrigger=PropertyChanged}"
+                       Style="{StaticResource DarkTextBox}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Margin="8,0,0,0">
+              <TextBlock Text="Launch Delay (ms)" Style="{StaticResource MutedText}" />
+              <TextBox Text="{Binding DefaultLaunchDelay, UpdateSourceTrigger=PropertyChanged}"
+                       Style="{StaticResource DarkTextBox}" />
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- Save -->
+      <Button Content="Save All Settings" Style="{StaticResource CyanButton}"
+              Command="{Binding SaveCommand}"
+              FontSize="14" FontWeight="Bold" Padding="24,10"
+              HorizontalAlignment="Left" Margin="0,8,0,24" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

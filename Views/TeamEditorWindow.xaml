@@ -1,0 +1,140 @@
+<Window x:Class="DdoLauncher.Views.TeamEditorWindow"
+        x:Name="_win"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Edit Team"
+        Width="560" Height="420"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource BgDarkBrush}"
+        Foreground="{StaticResource TextPrimaryBrush}"
+        FontFamily="{StaticResource BodyFont}"
+        WindowStyle="ToolWindow"
+        ShowInTaskbar="False">
+  <Window.Resources>
+  </Window.Resources>
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <TextBlock Grid.Row="0" Text="Team Settings"
+               FontFamily="{StaticResource DisplayFont}"
+               FontSize="18" Foreground="{StaticResource NeonCyanBrush}"
+               Margin="0,0,0,12" />
+
+    <TextBlock Grid.Row="1" Text="Team Name" Style="{StaticResource MutedText}" Margin="0,0,0,2" />
+    <TextBox x:Name="TeamNameBox" Grid.Row="1" Style="{StaticResource DarkTextBox}"
+             Margin="0,0,0,10" />
+
+    <!-- Slots -->
+    <TextBlock Grid.Row="1" Text="Accounts" Style="{StaticResource MutedText}"
+               Margin="0,32,0,2" />
+    <DataGrid x:Name="SlotsGrid" Grid.Row="1"
+              Background="{StaticResource BgMediumBrush}"
+              BorderBrush="{StaticResource BorderBrush}"
+              Foreground="{StaticResource TextPrimaryBrush}"
+              RowHeaderWidth="0"
+              AutoGenerateColumns="False"
+              CanUserAddRows="False"
+              CanUserDeleteRows="False"
+              HeadersVisibility="Column"
+              Margin="0,50,0,0"
+              MinHeight="120"
+              GridLinesVisibility="Horizontal"
+              HorizontalGridLinesBrush="{StaticResource DividerBrush}"
+              RowBackground="{StaticResource BgDarkBrush}"
+              AlternatingRowBackground="{StaticResource BgMediumBrush}">
+      <DataGrid.Resources>
+        <Style TargetType="DataGridColumnHeader">
+          <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+          <Setter Property="Background" Value="{StaticResource BgMediumBrush}" />
+          <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+          <Setter Property="BorderThickness" Value="0,0,1,1" />
+          <Setter Property="FontWeight" Value="SemiBold" />
+          <Setter Property="FontSize" Value="13" />
+          <Setter Property="Padding" Value="8,6" />
+          <Setter Property="Height" Value="32" />
+        </Style>
+        <Style TargetType="DataGridCell">
+          <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+          <Setter Property="Background" Value="Transparent" />
+          <Setter Property="BorderThickness" Value="0" />
+          <Setter Property="VerticalAlignment" Value="Center" />
+          <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter Property="Background" Value="{StaticResource HotPinkDimBrush}" />
+              <Setter Property="Foreground" Value="#FFFFFF" />
+            </Trigger>
+          </Style.Triggers>
+        </Style>
+      </DataGrid.Resources>
+      <DataGrid.Columns>
+        <DataGridTemplateColumn Header="Account" Width="*">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <ComboBox ItemsSource="{Binding Source={x:Reference _win}, Path=Accounts}"
+                        SelectedValuePath="Id"
+                        SelectedValue="{Binding AccountId, UpdateSourceTrigger=PropertyChanged}"
+                        Style="{StaticResource DarkComboBox}"
+                        Foreground="#FFFFFF"
+                        Margin="2"
+                        DropDownClosed="AccountCombo_DropDownClosed">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate>
+                    <TextBlock Text="{Binding Label}" Foreground="#E8E8F0" />
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Character" Width="*">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <ComboBox Style="{StaticResource DarkComboBox}"
+                        SelectedValuePath="Name"
+                        SelectedValue="{Binding CharacterName, UpdateSourceTrigger=PropertyChanged}"
+                        Margin="2"
+                        DropDownOpened="CharacterCombo_DropDownOpened">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate>
+                    <TextBlock Text="{Binding SummaryLabel}" Foreground="#E8E8F0" />
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridCheckBoxColumn Header="Master" Width="60"
+                                Binding="{Binding IsMaster}" />
+        <DataGridTemplateColumn Header="" Width="50">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <Button Content="X" Style="{StaticResource BaseButton}"
+                      Width="28" Height="22" FontSize="10"
+                      Click="RemoveSlot_Click"
+                      Tag="{Binding}" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <!-- Add slot -->
+    <Button Grid.Row="2" Content="+ Add Account" Style="{StaticResource CyanButton}"
+            HorizontalAlignment="Left" Padding="12,6" Margin="0,8,0,0"
+            Click="AddSlot_Click" />
+
+    <!-- Buttons -->
+    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+      <Button Content="Cancel" Style="{StaticResource BaseButton}"
+              Width="80" Margin="0,0,8,0" Click="Cancel_Click" />
+      <Button Content="Save" Style="{StaticResource CyanButton}"
+              Width="80" Click="Save_Click" />
+    </StackPanel>
+  </Grid>
+</Window>

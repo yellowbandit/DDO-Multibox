@@ -1,0 +1,168 @@
+<UserControl x:Class="DdoLauncher.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:DdoLauncher.ViewModels"
+             xmlns:models="clr-namespace:DdoLauncher.Models"
+             Background="Transparent">
+  <UserControl.Resources>
+    <BooleanToVisibilityConverter x:Key="BoolToVis" />
+  </UserControl.Resources>
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="32,24">
+
+      <!-- WELCOME WIZARD (empty-state) -->
+      <Border Visibility="{Binding ShowWizard, Converter={StaticResource BoolToVis}}"
+              Background="{StaticResource BgCardBrush}"
+              BorderBrush="{StaticResource BorderBrush}"
+              BorderThickness="1" CornerRadius="12" Padding="40">
+        <StackPanel HorizontalAlignment="Center" MaxWidth="520">
+          <TextBlock Text="Welcome, Hero! ⚔"
+                     FontFamily="{StaticResource DisplayFont}"
+                     FontSize="32" Foreground="{StaticResource NeonCyanBrush}"
+                     HorizontalAlignment="Center" Margin="0,0,0,8" />
+          <TextBlock Text="Let's get your multibox setup running."
+                     Style="{StaticResource MutedText}"
+                     HorizontalAlignment="Center" Margin="0,0,0,24" />
+
+          <!-- Step 1 -->
+          <Border Background="{StaticResource BgMediumBrush}"
+                  BorderBrush="{StaticResource BorderBrush}"
+                  BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,12">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="32" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="1" FontFamily="{StaticResource DisplayFont}"
+                         FontSize="20" Foreground="{StaticResource NeonCyanBrush}"
+                         VerticalAlignment="Center" />
+              <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock Text="Set your DDO Game Directory"
+                           Style="{StaticResource BodyText}" FontWeight="SemiBold" />
+                <TextBlock Text="Where DDO is installed (e.g. D:\Games\Dungeons and Dragons Online)"
+                           Style="{StaticResource MutedText}" />
+              </StackPanel>
+              <Button Grid.Column="2" Content="Browse..."
+                      Style="{StaticResource CyanButton}" Padding="16,8"
+                      Command="{Binding SetGameDirCommand}" />
+            </Grid>
+          </Border>
+
+          <!-- Step 2 -->
+          <Border Background="{StaticResource BgMediumBrush}"
+                  BorderBrush="{StaticResource BorderBrush}"
+                  BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,12">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="32" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="2" FontFamily="{StaticResource DisplayFont}"
+                         FontSize="20" Foreground="{StaticResource NeonCyanBrush}"
+                         VerticalAlignment="Center" />
+              <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock Text="Select your Master preferences.ini"
+                           Style="{StaticResource BodyText}" FontWeight="SemiBold" />
+                <TextBlock Text="Found in My Documents\Dungeons and Dragons Online\"
+                           Style="{StaticResource MutedText}" />
+              </StackPanel>
+              <Button Grid.Column="2" Content="Browse..."
+                      Style="{StaticResource CyanButton}" Padding="16,8"
+                      Command="{Binding SetMasterPrefsCommand}" />
+            </Grid>
+          </Border>
+
+          <!-- Step 3 -->
+          <Border Background="{StaticResource BgMediumBrush}"
+                  BorderBrush="{StaticResource BorderBrush}"
+                  BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,24">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="32" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="3" FontFamily="{StaticResource DisplayFont}"
+                         FontSize="20" Foreground="{StaticResource NeonCyanBrush}"
+                         VerticalAlignment="Center" />
+              <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock Text="Add your accounts"
+                           Style="{StaticResource BodyText}" FontWeight="SemiBold" />
+                <TextBlock Text="Head to Account Matrix to add your DDO account credentials"
+                           Style="{StaticResource MutedText}" />
+              </StackPanel>
+              <Button Grid.Column="2" Content="Add Accounts"
+                      Style="{StaticResource PinkButton}" Padding="16,8"
+                      Command="{Binding OpenTeamsCommand}" />
+            </Grid>
+          </Border>
+
+          <Button Content="Let's Go! →"
+                  Style="{StaticResource CyanButton}"
+                  FontSize="16" FontWeight="Bold"
+                  HorizontalAlignment="Center" Padding="32,12"
+                  IsEnabled="{Binding HasSetup}"
+                  Command="{Binding OpenTeamsCommand}" />
+        </StackPanel>
+      </Border>
+
+      <!-- DASHBOARD (post-setup) -->
+      <StackPanel Visibility="{Binding ShowDashboard, Converter={StaticResource BoolToVis}}">
+        <TextBlock Text="Dashboard" Style="{StaticResource PageHeader}" />
+
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+
+          <!-- Quick Launch card -->
+          <Border Background="{StaticResource BgCardBrush}"
+                  BorderBrush="{StaticResource BorderBrush}"
+                  BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,8,0">
+            <StackPanel>
+              <TextBlock Text="Quick Launch" FontFamily="{StaticResource DisplayFont}"
+                         FontSize="18" Foreground="{StaticResource NeonCyanBrush}" Margin="0,0,0,8" />
+              <TextBlock Text="Launch a single DDO instance"
+                         Style="{StaticResource MutedText}" Margin="0,0,0,12" />
+              <Button Content="Go to Matrix →" Style="{StaticResource CyanButton}"
+                      Command="{Binding OpenTeamsCommand}" />
+            </StackPanel>
+          </Border>
+
+          <!-- Team Launch card -->
+          <Border Background="{StaticResource BgCardBrush}"
+                  BorderBrush="{StaticResource BorderBrush}"
+                  BorderThickness="1" CornerRadius="8" Padding="16" Margin="4,0">
+            <StackPanel>
+              <TextBlock Text="Team Launch" FontFamily="{StaticResource DisplayFont}"
+                         FontSize="18" Foreground="{StaticResource HotPinkBrush}" Margin="0,0,0,8" />
+              <TextBlock Text="Launch a full party"
+                         Style="{StaticResource MutedText}" Margin="0,0,0,12" />
+              <Button Content="Go to Teams →" Style="{StaticResource PinkButton}"
+                      Command="{Binding GoToTeamsCommand}" />
+            </StackPanel>
+          </Border>
+
+          <!-- Status card -->
+          <Border Background="{StaticResource BgCardBrush}"
+                  BorderBrush="{StaticResource BorderBrush}"
+                  BorderThickness="1" CornerRadius="8" Padding="16" Margin="8,0,0,0">
+            <StackPanel>
+              <TextBlock Text="System Status" FontFamily="{StaticResource DisplayFont}"
+                         FontSize="18" Foreground="{StaticResource SuccessGreenBrush}" Margin="0,0,0,8" />
+              <TextBlock Text="{Binding InstanceCount, StringFormat='Active instances: {0}'}"
+                         Style="{StaticResource BodyText}" />
+              <TextBlock Text="{Binding StatusText}"
+                         Style="{StaticResource MutedText}" />
+            </StackPanel>
+          </Border>
+        </Grid>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

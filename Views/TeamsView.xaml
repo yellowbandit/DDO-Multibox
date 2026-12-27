@@ -1,0 +1,150 @@
+<UserControl x:Class="DdoLauncher.Views.TeamsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:DdoLauncher.ViewModels"
+             xmlns:local="clr-namespace:DdoLauncher"
+             Background="Transparent">
+  <UserControl.Resources>
+    <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    <local:InvertBoolConverter x:Key="InvertBool" />
+    <local:IsNotNullConverter x:Key="IsNotNull" />
+  </UserControl.Resources>
+
+  <Grid Margin="32,24">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <!-- Header -->
+    <StackPanel Grid.Row="0">
+      <TextBlock Text="Character Teams" Style="{StaticResource PageHeader}" />
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+        <Button Content="+ New Team" Style="{StaticResource CyanButton}"
+                Command="{Binding AddTeamCommand}" Padding="14,8" Margin="0,0,8,0" />
+        <Button Content="Edit Team" Style="{StaticResource BaseButton}"
+                Command="{Binding EditTeamCommand}" Padding="14,8" Margin="0,0,8,0"
+                IsEnabled="{Binding SelectedTeam, Converter={StaticResource IsNotNull}}" />
+        <Button Content="Duplicate" Style="{StaticResource BaseButton}"
+                Command="{Binding DuplicateTeamCommand}" Padding="14,8" Margin="0,0,8,0"
+                IsEnabled="{Binding SelectedTeam, Converter={StaticResource IsNotNull}}" />
+        <Button Content="Delete Team" Style="{StaticResource BaseButton}"
+                Command="{Binding DeleteTeamCommand}" Padding="14,8"
+                IsEnabled="{Binding SelectedTeam, Converter={StaticResource IsNotNull}}" />
+      </StackPanel>
+    </StackPanel>
+
+    <!-- Empty state -->
+    <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center"
+                Visibility="{Binding HasTeams, Converter={StaticResource InvertBool}}" IsEnabled="False">
+      <TextBlock Text="No teams yet" FontFamily="{StaticResource DisplayFont}"
+                 FontSize="20" Foreground="{StaticResource TextMutedBrush}"
+                 HorizontalAlignment="Center" />
+      <TextBlock Text="Click '+ New Team' above to get started"
+                 Style="{StaticResource MutedText}" HorizontalAlignment="Center" />
+    </StackPanel>
+
+    <!-- Team cards -->
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <ItemsControl ItemsSource="{Binding Teams}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate DataType="{x:Type vm:TeamCardViewModel}">
+            <Border Background="{StaticResource BgCardBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1" CornerRadius="10"
+                    Padding="20" Margin="0,0,16,16" Width="320"
+                    ToolTip="Click to select this team"
+                    MouseLeftButtonDown="TeamCard_MouseLeftButtonDown">
+              <Border.Style>
+                <Style TargetType="Border">
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                      <Setter Property="BorderBrush" Value="{StaticResource NeonCyanBrush}" />
+                      <Setter Property="BorderThickness" Value="2" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </Border.Style>
+              <StackPanel>
+                <!-- Team name + crown -->
+                <Grid Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{Binding Name}"
+                             FontFamily="{StaticResource DisplayFont}"
+                             FontSize="20" Foreground="{StaticResource TextPrimaryBrush}" />
+                  <Border Grid.Column="1" Background="{StaticResource NeonCyanGlowBrush}"
+                          CornerRadius="4" Padding="6,2" BorderThickness="0">
+                    <TextBlock Text="MASTER" FontSize="11" FontWeight="Bold"
+                               Foreground="{StaticResource NeonCyanBrush}" />
+                  </Border>
+                </Grid>
+
+                <!-- Details -->
+                <TextBlock Text="{Binding MasterName, StringFormat='Master: {0}'}"
+                           Style="{StaticResource BodyText}" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding SlotSummary}" Style="{StaticResource MutedText}"
+                           Margin="0,2,0,12" />
+
+                <!-- Action buttons -->
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Button Grid.Column="0" Content="Launch Master"
+                          Style="{StaticResource CyanButton}" Margin="0,0,4,0"
+                          Command="{Binding LaunchMasterCommand}"
+                          IsEnabled="{Binding IsLaunching, Converter={StaticResource InvertBool}}" />
+                  <Button Grid.Column="1" Content="Launch Slaves"
+                          Style="{StaticResource PinkButton}" Margin="4,0,0,0"
+                          Command="{Binding LaunchSlavesCommand}"
+                          IsEnabled="{Binding IsLaunching, Converter={StaticResource InvertBool}}" />
+                </Grid>
+
+                <!-- Status -->
+                <TextBlock Text="{Binding StatusMessage}"
+                           Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+
+                <!-- Launch log -->
+                <ListBox ItemsSource="{Binding LaunchLog}"
+                         Background="#0A0A12"
+                         BorderBrush="{StaticResource BorderBrush}"
+                         BorderThickness="1"
+                         MaxHeight="150"
+                         FontSize="11"
+                         FontFamily="Consolas"
+                         Foreground="{StaticResource TextMutedBrush}"
+                         Margin="0,6,0,0"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         Visibility="{Binding IsLaunching, Converter={StaticResource BoolToVis}}">
+                  <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                      <Setter Property="Background" Value="Transparent" />
+                      <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+                      <Setter Property="Padding" Value="4,1" />
+                      <Setter Property="BorderThickness" Value="0" />
+                      <Setter Property="IsTabStop" Value="False" />
+                      <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                          <Setter Property="Background" Value="Transparent" />
+                        </Trigger>
+                      </Style.Triggers>
+                    </Style>
+                  </ListBox.ItemContainerStyle>
+                </ListBox>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

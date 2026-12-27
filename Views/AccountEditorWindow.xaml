@@ -1,0 +1,124 @@
+<Window x:Class="DdoLauncher.Views.AccountEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Edit Account"
+        Width="520" Height="680"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Background="{StaticResource BgDarkBrush}"
+        Foreground="{StaticResource TextPrimaryBrush}"
+        FontFamily="{StaticResource BodyFont}"
+        WindowStyle="ToolWindow"
+        ShowInTaskbar="False">
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <TextBlock Grid.Row="0" Text="Account Details"
+               FontFamily="{StaticResource DisplayFont}"
+               FontSize="18" Foreground="{StaticResource NeonCyanBrush}"
+               Margin="0,0,0,12" />
+
+    <ScrollViewer Grid.Row="1">
+      <StackPanel>
+        <TextBlock Text="Label" Style="{StaticResource MutedText}" Margin="0,0,0,2" />
+        <TextBox x:Name="LabelBox" Style="{StaticResource DarkTextBox}" Margin="0,0,0,10" />
+
+        <TextBlock Text="Username" Style="{StaticResource MutedText}" Margin="0,0,0,2" />
+        <TextBox x:Name="UsernameBox" Style="{StaticResource DarkTextBox}" Margin="0,0,0,10" />
+
+        <TextBlock Text="Password" Style="{StaticResource MutedText}" Margin="0,0,0,2" />
+        <PasswordBox x:Name="PasswordBox"
+                     Style="{StaticResource DarkPasswordBox}" Margin="0,0,0,10" />
+
+        <TextBlock Text="Display Name" Style="{StaticResource MutedText}" Margin="0,0,0,2" />
+        <TextBox x:Name="DisplayNameBox" Style="{StaticResource DarkTextBox}" Margin="0,0,0,10" />
+
+        <TextBlock Text="Subscription (optional — leave blank for new-style accounts)"
+                   Style="{StaticResource MutedText}" Margin="0,0,0,2" />
+        <TextBox x:Name="SubscriptionBox" Style="{StaticResource DarkTextBox}" Margin="0,0,0,10" />
+
+        <TextBlock Text="Server" Style="{StaticResource MutedText}" Margin="0,0,0,2" />
+        <ComboBox x:Name="ServerBox" Style="{StaticResource DarkComboBox}" Margin="0,0,0,10"
+                  IsEditable="True">
+          <ComboBoxItem Content="Argonnessen" />
+          <ComboBoxItem Content="Cannith" />
+          <ComboBoxItem Content="Ghallanda" />
+          <ComboBoxItem Content="Khyber" />
+          <ComboBoxItem Content="Orien" />
+          <ComboBoxItem Content="Sarlona" />
+          <ComboBoxItem Content="Thelanis" />
+          <ComboBoxItem Content="Wayfinder" />
+          <ComboBoxItem Content="Hardcore" />
+          <ComboBoxItem Content="Shadowdale [US]" />
+          <ComboBoxItem Content="Thrane" />
+        </ComboBox>
+
+        <TextBlock Text="Prefs Path (optional)" Style="{StaticResource MutedText}" Margin="0,0,0,2" />
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBox x:Name="PrefsPathBox" Style="{StaticResource DarkTextBox}" />
+          <Button Grid.Column="1" Content="..." Style="{StaticResource BaseButton}"
+                  Width="30" Margin="4,0,0,0" Click="BrowsePrefs_Click" />
+        </Grid>
+
+        <Separator Margin="0,12" Height="1" Background="{StaticResource BorderBrush}" />
+
+        <TextBlock Text="Characters" FontFamily="{StaticResource DisplayFont}" FontSize="14"
+                   Foreground="{StaticResource NeonCyanBrush}" Margin="0,0,0,8" />
+
+        <ListBox x:Name="CharactersList" Height="90"
+                 Background="{StaticResource BgDarkBrush}"
+                 BorderBrush="{StaticResource BorderBrush}"
+                 Foreground="{StaticResource TextPrimaryBrush}"
+                 DisplayMemberPath="SummaryLabel"
+                 Margin="0,0,0,4"
+                 SelectionChanged="CharactersList_SelectionChanged" />
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+          <Button x:Name="AddCharButton" Content="+ Add" Style="{StaticResource CyanButton}"
+                  Width="60" Margin="0,0,4,0" Click="AddChar_Click" />
+          <Button x:Name="EditCharButton" Content="Edit" Style="{StaticResource BaseButton}"
+                  Width="60" Margin="0,0,4,0" Click="EditChar_Click" IsEnabled="False" />
+          <Button x:Name="DeleteCharButton" Content="Delete" Style="{StaticResource BaseButton}"
+                  Width="60" Click="DeleteChar_Click" IsEnabled="False" />
+        </StackPanel>
+
+        <Border x:Name="CharEditor" Background="{StaticResource BgMediumBrush}"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                CornerRadius="4" Padding="8" Margin="0,0,0,8" Visibility="Collapsed">
+          <StackPanel>
+            <TextBlock Text="Name" Style="{StaticResource MutedText}" Margin="0,0,0,2" />
+            <TextBox x:Name="CharNameBox" Style="{StaticResource DarkTextBox}" Margin="0,0,0,6" />
+            <TextBlock Text="Race" Style="{StaticResource MutedText}" Margin="0,0,0,2" />
+            <TextBox x:Name="CharRaceBox" Style="{StaticResource DarkTextBox}" Margin="0,0,0,6" />
+            <TextBlock Text="Classes (e.g. Monk 20 or Fighter 12/Wizard 8)"
+                       Style="{StaticResource MutedText}" Margin="0,0,0,2" />
+            <TextBox x:Name="CharClassesBox" Style="{StaticResource DarkTextBox}" Margin="0,0,0,6" />
+            <TextBlock Text="Total Level" Style="{StaticResource MutedText}" Margin="0,0,0,2" />
+            <TextBox x:Name="CharLevelBox" Style="{StaticResource DarkTextBox}" Margin="0,0,0,6" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+              <Button Content="Cancel" Style="{StaticResource BaseButton}"
+                      Width="60" Margin="0,0,4,0" Click="CancelCharEdit_Click" />
+              <Button Content="Save" Style="{StaticResource CyanButton}"
+                      Width="60" Click="SaveChar_Click" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+      <Button Content="Cancel" Style="{StaticResource BaseButton}"
+              Width="80" Margin="0,0,8,0" Click="Cancel_Click" />
+      <Button Content="Save" Style="{StaticResource CyanButton}"
+              Width="80" Click="Save_Click" />
+    </StackPanel>
+  </Grid>
+</Window>
